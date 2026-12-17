@@ -277,11 +277,9 @@ function newRecord() {
 }
 function render() { dashboard(); drawTable(); }
 function esc(s) {
-function esc(s) {
   const div = document.createElement('div');
   div.textContent = s == null ? '' : String(s);
   return div.innerHTML;
-}
 }
 function dashboard() {
   const data = yearRecords();
