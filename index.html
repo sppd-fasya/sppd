@@ -277,7 +277,11 @@ function newRecord() {
 }
 function render() { dashboard(); drawTable(); }
 function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function esc(s) {
+  const div = document.createElement('div');
+  div.textContent = s == null ? '' : String(s);
+  return div.innerHTML;
+}
 }
 function dashboard() {
   const data = yearRecords();
